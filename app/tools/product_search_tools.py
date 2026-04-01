@@ -3,8 +3,22 @@ Product search tools for Amazon shopping agent using LangGraph.
 Scrapes real Amazon search results — returns actual products with ASINs.
 """
 
+import logging
+import sys
+
 from langchain_core.tools import tool
 from tools.amazon_scraper import search_amazon, get_product_page
+
+logger = logging.getLogger(__name__)
+
+
+def _print_tool(msg: str) -> None:
+    print(f"\033[95m  ▶ TOOL  |  {msg}\033[0m")
+    sys.stdout.flush()
+
+def _print_result(msg: str) -> None:
+    print(f"\033[92m    ✔ RESULT  |  {msg}\033[0m")
+    sys.stdout.flush()
 
 
 @tool
@@ -19,14 +33,18 @@ def search_amazon_products(query: str, max_results: int = 5) -> str:
     Returns:
         String with formatted search results including ASINs and prices.
     """
+    _print_tool(f"search_amazon_products  |  query={query!r}  max_results={max_results}")
     data = search_amazon(query, max_results)
 
     if not data["success"]:
+        logger.warning("[TOOL] Amazon search failed: %s", data.get("error", "Unknown"))
         return f"Search failed: {data.get('error', 'Unknown error')}\n\nYou can try manually: {data['search_url']}"
 
     if not data["results"]:
+        _print_result("search_amazon_products → 0 results")
         return f"No products found for '{query}'.\n\nTry browsing: {data['search_url']}"
 
+    _print_result(f"search_amazon_products → {data['total_found']} products (terms={data['search_terms']!r})")
     lines = []
     lines.append(f"Found {data['total_found']} products for '{data['search_terms']}':\n")
 
@@ -45,7 +63,8 @@ def search_amazon_products(query: str, max_results: int = 5) -> str:
         lines.append(f"   Link: https://www.amazon.com/dp/{p['asin']}")
         lines.append("")
 
-    return "\n".join(lines)
+    result = "\n".join(lines)
+    return result
 
 
 @tool
@@ -60,6 +79,7 @@ def get_product_details(query: str, product_index: int = 1) -> str:
     Returns:
         String with detailed product information.
     """
+    _print_tool(f"get_product_details  |  query={query!r}  index={product_index}")
     data = search_amazon(query, max_results=10)
 
     if not data["success"] or not data["results"]:
@@ -70,8 +90,9 @@ def get_product_details(query: str, product_index: int = 1) -> str:
 
     product = data["results"][product_index - 1]
     asin = product["asin"]
+    print(f"\033[95m    Fetching detail page for ASIN={asin}\033[0m")
+    sys.stdout.flush()
 
-    # Get detailed page info
     details = get_product_page(asin)
 
     lines = []
@@ -99,7 +120,9 @@ def get_product_details(query: str, product_index: int = 1) -> str:
 
     lines.append(f"\nProduct page: https://www.amazon.com/dp/{asin}")
 
-    return "\n".join(lines)
+    result = "\n".join(lines)
+    _print_result(f"get_product_details → ASIN={asin}  title={title[:50]!r}")
+    return result
 
 
 @tool
@@ -114,6 +137,7 @@ def add_product_to_cart(query: str, product_index: int = 1, quantity: int = 1) -
     Returns:
         String with product info and a clickable link to the product page.
     """
+    _print_tool(f"add_product_to_cart  |  query={query!r}  index={product_index}  qty={quantity}")
     data = search_amazon(query, max_results=10)
 
     if not data["success"] or not data["results"]:
@@ -126,6 +150,7 @@ def add_product_to_cart(query: str, product_index: int = 1, quantity: int = 1) -
     asin = product["asin"]
     title = product["title"][:80]
     price = product.get("price", "N/A")
+    _print_result(f"add_product_to_cart → ASIN={asin}  price={price}")
 
     cart_url = f"https://www.amazon.com/gp/aws/cart/add.html?ASIN.1={asin}&Quantity.1={quantity}"
     product_url = f"https://www.amazon.com/dp/{asin}"
@@ -138,7 +163,6 @@ def add_product_to_cart(query: str, product_index: int = 1, quantity: int = 1) -
     )
 
 
-# List of all product search tools for the agent
 PRODUCT_SEARCH_TOOLS = [
     search_amazon_products,
     get_product_details,

@@ -1,0 +1,344 @@
+{
+  "offers": [
+    {
+      "id": "gid://shopify/p/ECmo6Q9om6pk4XSTqLOw1",
+      "title": "Tissue Paper Pack --- 24 sheets --- 20 in x 30 in --- Dark Pink Color",
+      "description": "Vibrant dark pink tissue paper pack with 24 sheets, ideal for crafts and gift bag decoration.",
+      "uniqueSellingPoint": "Made from 100% post-industrial recycled fibers, offering eco-friendly crafting material.",
+      "topFeatures": [
+        "Vibrant dark pink color enhances visual appeal for crafts and decorations",
+        "100% post-industrial recycled fibers support eco-friendly crafting",
+        "Bulk pack of 24 sheets provides ample material for multiple projects",
+        "Soft folded sheets ensure easy handling and layering in creative work",
+        "Generous 20 in x 30 in sheet size accommodates large and small craft needs"
+      ],
+      "techSpecs": [
+        "Color: Dark Pink",
+        "Sheet Dimensions: 20 in x 30 in",
+        "Sheet Count: 24 sheets per pack",
+        "Fiber Content: 100% post-industrial recycled fibers",
+        "Pattern: Solid",
+        "Made in: USA"
+      ],
+      "attributes": [],
+      "media": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0380/5439/6039/files/NW---TissuePaper---DarkPink---CT3DP.jpg?v=1725772027",
+          "altText": "Tissue Paper Pack --- 24 sheets --- 20 in x 30 in --- Dark Pink Color"
+        }
+      ],
+      "priceRange": {
+        "min": {
+          "amount": 675,
+          "currency": "USD"
+        },
+        "max": {
+          "amount": 675,
+          "currency": "USD"
+        }
+      },
+      "lookupUrl": "https://discover.shopifyapps.com/global/v2/p/ECmo6Q9om6pk4XSTqLOw1?_gsid=hPjLychpDMBc&available_for_sale=1&query=tissue+papers&ships_to=US&variant_id=40808510259335",
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/40808510259335?shop=38054396039",
+          "productId": "gid://shopify/Product/7506771345543",
+          "displayName": "Tissue Paper Pack --- 24 sheets --- 20 in x 30 in --- Dark Pink Color",
+          "availableForSale": true,
+          "price": {
+            "amount": 675,
+            "currency": "USD"
+          },
+          "media": [
+            {
+              "url": "https://cdn.shopify.com/s/files/1/0380/5439/6039/files/NW---TissuePaper---DarkPink---CT3DP.jpg?v=1725772027",
+              "altText": "Tissue Paper Pack --- 24 sheets --- 20 in x 30 in --- Dark Pink Color"
+            }
+          ],
+          "options": [],
+          "shop": {
+            "id": "gid://shopify/Shop/38054396039",
+            "name": "Blanks for Crafters",
+            "onlineStoreUrl": "https://blanksforcrafters.com"
+          },
+          "variantUrl": "https://blanksforcrafters.com/products/tissue-paper-pack-24-sheets-20-in-x-30-in-dark-pink-color?variant=40808510259335&_gsid=hPjLychpDMBc",
+          "checkoutUrl": "https://blanksforcrafters.com/cart/40808510259335:1?_gsid=hPjLychpDMBc&payment=shop_pay",
+          "secondhand": false,
+          "lookupUrl": "https://discover.shopifyapps.com/global/v2/p/ECmo6Q9om6pk4XSTqLOw1?_gsid=hPjLychpDMBc&available_for_sale=1&query=tissue+papers&ships_to=US&variant_id=40808510259335"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/p/3gO5sl5IngPntB15tPBt2u",
+      "title": "PlantPaper Tissues - 12 Boxes",
+      "description": "PlantPaper Tissues offer a sustainable, chemical-free alternative for everyday bathroom needs.",
+      "uniqueSellingPoint": "Made from plant-based materials, these tissues are eco-friendly and free from chemicals.",
+      "topFeatures": [
+        "Plant-based paper construction reduces environmental impact",
+        "Chemical-free materials ensure a safer, healthier experience",
+        "Solid white color for a clean, classic look",
+        "Packaged in convenient 12-box sets for extended use"
+      ],
+      "techSpecs": [
+        "Color: White",
+        "Pattern: Solid",
+        "Brand: PlantPaper",
+        "Packaging: 12 boxes",
+        "Product Type: Facial tissues"
+      ],
+      "attributes": [],
+      "media": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0247/1202/0052/files/12-tissue-portal_3.png?v=1723137653",
+          "altText": "PlantPaper Tissues - 12 Boxes"
+        }
+      ],
+      "priceRange": {
+        "min": {
+          "amount": 3800,
+          "currency": "USD"
+        },
+        "max": {
+          "amount": 3800,
+          "currency": "USD"
+        }
+      },
+      "lookupUrl": "https://discover.shopifyapps.com/global/v2/p/3gO5sl5IngPntB15tPBt2u?_gsid=hPjLychpDMBc&available_for_sale=1&query=tissue+papers&ships_to=US&variant_id=47062264119578",
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/47062264119578?shop=24712020052",
+          "productId": "gid://shopify/Product/8755435241754",
+          "displayName": "PlantPaper Tissues - 12 Boxes",
+          "availableForSale": true,
+          "price": {
+            "amount": 3800,
+            "currency": "USD"
+          },
+          "media": [
+            {
+              "url": "https://cdn.shopify.com/s/files/1/0247/1202/0052/files/12-tissue-portal_3.png?v=1723137653",
+              "altText": "PlantPaper Tissues - 12 Boxes"
+            }
+          ],
+          "options": [],
+          "shop": {
+            "id": "gid://shopify/Shop/24712020052",
+            "name": "PlantPaper",
+            "onlineStoreUrl": "https://plantpaper.us"
+          },
+          "variantUrl": "https://plantpaper.us/products/12-boxes?variant=47062264119578&_gsid=hPjLychpDMBc",
+          "checkoutUrl": "https://plantpaper.us/cart/47062264119578:1?_gsid=hPjLychpDMBc&payment=shop_pay",
+          "secondhand": false,
+          "lookupUrl": "https://discover.shopifyapps.com/global/v2/p/3gO5sl5IngPntB15tPBt2u?_gsid=hPjLychpDMBc&available_for_sale=1&query=tissue+papers&ships_to=US&variant_id=47062264119578"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/p/5kjStWxWaIIu6KJppZrYe2",
+      "title": "Watermelon Tissue Paper",
+      "description": "Eco-friendly watermelon-shaped tissue paper made from 100% recycled paper for sustainable gift wrapping.",
+      "uniqueSellingPoint": "Made from 100% recycled paper and comes in plastic-free packaging for an eco-conscious gift presentation.",
+      "topFeatures": [
+        "100% recycled paper construction reduces environmental impact for sustainable gifting",
+        "Generously sized sheets provide ample coverage for various gift wrapping needs",
+        "Plastic-free packaging supports eco-friendly shopping and reduces waste",
+        "Unused sheets can be stored and reused, promoting organization and sustainability",
+        "Mix and match with coordinating gift bags for a cohesive presentation"
+      ],
+      "techSpecs": [
+        "Material: 100% recycled paper",
+        "Sheet Count: 10 per package",
+        "Colors: Pink, Green, White",
+        "Packaging: Plastic-free",
+        "Brand: E. Frances Paper"
+      ],
+      "attributes": [],
+      "media": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0763/0897/files/TS03_6eca7610-f198-4e6b-be67-2c2fce69c023.jpg?v=1722741830",
+          "altText": "Watermelon Tissue Paper"
+        }
+      ],
+      "priceRange": {
+        "min": {
+          "amount": 200,
+          "currency": "USD"
+        },
+        "max": {
+          "amount": 200,
+          "currency": "USD"
+        }
+      },
+      "rating": {
+        "rating": 5.0,
+        "count": 30
+      },
+      "lookupUrl": "https://discover.shopifyapps.com/global/v2/p/5kjStWxWaIIu6KJppZrYe2?_gsid=hPjLychpDMBc&available_for_sale=1&query=tissue+papers&ships_to=US&variant_id=42923922358447",
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/42923922358447?shop=7630897",
+          "productId": "gid://shopify/Product/7663905505455",
+          "displayName": "Watermelon Tissue Paper",
+          "availableForSale": true,
+          "price": {
+            "amount": 200,
+            "currency": "USD"
+          },
+          "media": [
+            {
+              "url": "https://cdn.shopify.com/s/files/1/0763/0897/files/TS03_6eca7610-f198-4e6b-be67-2c2fce69c023.jpg?v=1722741830",
+              "altText": "Watermelon Tissue Paper"
+            }
+          ],
+          "options": [],
+          "shop": {
+            "id": "gid://shopify/Shop/7630897",
+            "name": "E. Frances Paper",
+            "onlineStoreUrl": "https://efrancespaper.com"
+          },
+          "variantUrl": "https://efrancespaper.com/products/watermelon-tissue-paper?variant=42923922358447&_gsid=hPjLychpDMBc",
+          "checkoutUrl": "https://efrancespaper.com/cart/42923922358447:1?_gsid=hPjLychpDMBc&payment=shop_pay",
+          "rating": {
+            "rating": 5.0,
+            "count": 30
+          },
+          "secondhand": false,
+          "lookupUrl": "https://discover.shopifyapps.com/global/v2/p/5kjStWxWaIIu6KJppZrYe2?_gsid=hPjLychpDMBc&available_for_sale=1&query=tissue+papers&ships_to=US&variant_id=42923922358447"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/p/1QrS3WhxptKGyqhjioVe54",
+      "title": "PMLAND Premium Quality Gift Tissue Wrapping Paper - Burgundy - 15 Inches X 20 Inches 100 Sheets",
+      "description": "Premium quality burgundy tissue paper in a 100-sheet pack for elegant gift and craft wrapping.",
+      "uniqueSellingPoint": "Includes 100 recyclable, solid burgundy sheets for versatile and eco-friendly gift wrapping and crafts.",
+      "topFeatures": [
+        "Premium quality paper ensures a professional finish for gifts and crafts",
+        "Solid burgundy color adds a stylish touch to any presentation",
+        "Generous 100-sheet pack provides long-lasting supply for multiple uses",
+        "Recyclable material supports eco-friendly practices",
+        "Versatile size (15 x 20 inches) suitable for various wrapping and craft needs"
+      ],
+      "techSpecs": [
+        "Material: Paper",
+        "Color: Burgundy",
+        "Pattern: Solid",
+        "Sheet Size: 15 x 20 inches",
+        "Sheets per Pack: 100",
+        "Brand: PMLAND"
+      ],
+      "attributes": [],
+      "media": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/1734/9429/products/PL0048-21_-MF7503-1.jpg?v=1725706414",
+          "altText": "PMLAND Premium Quality Gift Tissue Wrapping Paper - Burgundy - 15 Inches X 20 Inches 100 Sheets"
+        }
+      ],
+      "priceRange": {
+        "min": {
+          "amount": 1099,
+          "currency": "USD"
+        },
+        "max": {
+          "amount": 1099,
+          "currency": "USD"
+        }
+      },
+      "lookupUrl": "https://discover.shopifyapps.com/global/v2/p/1QrS3WhxptKGyqhjioVe54?_gsid=hPjLychpDMBc&available_for_sale=1&query=tissue+papers&ships_to=US&variant_id=39388282912835",
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/39388282912835?shop=17349429",
+          "productId": "gid://shopify/Product/6560361283651",
+          "displayName": "PMLAND Premium Quality Gift Tissue Wrapping Paper - Burgundy - 15 Inches X 20 Inches 100 Sheets",
+          "availableForSale": true,
+          "price": {
+            "amount": 1099,
+            "currency": "USD"
+          },
+          "media": [
+            {
+              "url": "https://cdn.shopify.com/s/files/1/1734/9429/products/PL0048-21_-MF7503-1.jpg?v=1725706414",
+              "altText": "PMLAND Premium Quality Gift Tissue Wrapping Paper - Burgundy - 15 Inches X 20 Inches 100 Sheets"
+            }
+          ],
+          "options": [],
+          "shop": {
+            "id": "gid://shopify/Shop/17349429",
+            "name": "PMLAND",
+            "onlineStoreUrl": "https://pmlandinc.com"
+          },
+          "variantUrl": "https://pmlandinc.com/products/pmland-premium-quality-gift-tissue-wrapping-paper-aqua-blue-15-inches-x-20-inches-100-sheets?variant=39388282912835&_gsid=hPjLychpDMBc",
+          "checkoutUrl": "https://pmlandinc.com/cart/39388282912835:1?_gsid=hPjLychpDMBc&payment=shop_pay",
+          "secondhand": false,
+          "lookupUrl": "https://discover.shopifyapps.com/global/v2/p/1QrS3WhxptKGyqhjioVe54?_gsid=hPjLychpDMBc&available_for_sale=1&query=tissue+papers&ships_to=US&variant_id=39388282912835"
+        }
+      ]
+    },
+    {
+      "id": "gid://shopify/p/4JzBWL6lAYXiGQcIQBTfmv",
+      "title": "Roll of 48 Sheets of Tissue Paper White -  50 x 75cm",
+      "description": "High quality white tissue paper roll ideal for gift wrapping, bouquet wrapping, and hampers.",
+      "uniqueSellingPoint": "Large roll of 48 sheets with each sheet measuring 50 x 75 cm for versatile wrapping needs.",
+      "topFeatures": [
+        "48 individual sheets per roll for multiple uses and convenience",
+        "High quality paper ensures durability and easy folding",
+        "Large sheet size (50 x 75 cm) accommodates various wrapping styles",
+        "Solid white color provides a clean, elegant look",
+        "Suitable for gift wrapping, bouquet wrapping, and hampers"
+      ],
+      "techSpecs": [
+        "Sheet Count: 48",
+        "Sheet Size: 50 x 75 cm",
+        "Color: White",
+        "Material: Paper",
+        "Pattern: Solid"
+      ],
+      "attributes": [],
+      "media": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/2638/7950/files/Rollof48SheetsofTissuePaperWhite-50x75cm.jpg?v=1767868858",
+          "altText": "Roll of 48 Sheets of Tissue Paper White -  50 x 75cm"
+        }
+      ],
+      "priceRange": {
+        "min": {
+          "amount": 522,
+          "currency": "USD"
+        },
+        "max": {
+          "amount": 522,
+          "currency": "USD"
+        }
+      },
+      "lookupUrl": "https://discover.shopifyapps.com/global/v2/p/4JzBWL6lAYXiGQcIQBTfmv?_gsid=hPjLychpDMBc&available_for_sale=1&query=tissue+papers&ships_to=US&variant_id=57130776756608",
+      "variants": [
+        {
+          "id": "gid://shopify/ProductVariant/57130776756608?shop=26387950",
+          "productId": "gid://shopify/Product/15514909835648",
+          "displayName": "Roll of 48 Sheets of Tissue Paper White -  50 x 75cm",
+          "availableForSale": true,
+          "price": {
+            "amount": 522,
+            "currency": "USD"
+          },
+          "media": [
+            {
+              "url": "https://cdn.shopify.com/s/files/1/2638/7950/files/Rollof48SheetsofTissuePaperWhite-50x75cm.jpg?v=1767868858",
+              "altText": "Roll of 48 Sheets of Tissue Paper White -  50 x 75cm"
+            }
+          ],
+          "options": [],
+          "shop": {
+            "id": "gid://shopify/Shop/26387950",
+            "name": "Artificial Floral Supplies",
+            "onlineStoreUrl": "https://www.artificialfloralsupplies.co.uk"
+          },
+          "variantUrl": "https://www.artificialfloralsupplies.co.uk/products/roll-of-48-sheets-of-tissue-paper-white?variant=57130776756608&_gsid=hPjLychpDMBc",
+          "checkoutUrl": "https://www.artificialfloralsupplies.co.uk/cart/57130776756608:1?_gsid=hPjLychpDMBc&payment=shop_pay",
+          "secondhand": false,
+          "lookupUrl": "https://discover.shopifyapps.com/global/v2/p/4JzBWL6lAYXiGQcIQBTfmv?_gsid=hPjLychpDMBc&available_for_sale=1&query=tissue+papers&ships_to=US&variant_id=57130776756608"
+        }
+      ]
+    }
+  ],
+  "instructions": "Use markdown to render product titles as links to their respective product pages using the URL property.\n"
+}
