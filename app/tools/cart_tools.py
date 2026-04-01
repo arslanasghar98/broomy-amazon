@@ -3,11 +3,22 @@ Cart management tools for Amazon shopping agent.
 Uses Amazon Add-to-Cart URL (works without AssociateTag) + direct product page fallback.
 """
 
+import logging
 import re
+import sys
 from langchain_core.tools import tool
 
+logger = logging.getLogger(__name__)
 
-# In-memory session cart tracking
+
+def _print_tool(msg: str) -> None:
+    print(f"\033[95m  ▶ TOOL  |  {msg}\033[0m")
+    sys.stdout.flush()
+
+def _print_result(msg: str) -> None:
+    print(f"\033[92m    ✔ RESULT  |  {msg}\033[0m")
+    sys.stdout.flush()
+
 _session_cart: list[dict] = []
 
 
@@ -40,6 +51,7 @@ def add_to_cart_by_url(product_url: str, quantity: int = 1) -> str:
     Returns:
         String with clickable Add-to-Cart link and product page fallback.
     """
+    _print_tool(f"add_to_cart_by_url  |  url/asin={product_url[:60]!r}  qty={quantity}")
     asin = product_url.strip()
     if "amazon.com" in asin:
         match = re.search(r"/(?:dp|gp/product)/([A-Z0-9]{10})", asin)
@@ -52,6 +64,7 @@ def add_to_cart_by_url(product_url: str, quantity: int = 1) -> str:
     product_url = f"https://www.amazon.com/dp/{asin}"
 
     _session_cart.append({"asin": asin, "quantity": quantity})
+    _print_result(f"Added ASIN={asin} qty={quantity} → cart has {len(_session_cart)} items")
 
     return (
         f"**Add {quantity}x to cart:**\n"
@@ -67,6 +80,7 @@ def view_cart() -> str:
     Returns:
         String with current session cart contents and a combined Add-to-Cart link.
     """
+    _print_tool(f"view_cart  |  {len(_session_cart)} items in cart")
     if not _session_cart:
         return "Your session cart is empty. Search for products and add them!"
 
@@ -82,7 +96,6 @@ def view_cart() -> str:
     total_qty = sum(i["quantity"] for i in _session_cart)
     lines.append(f"\nTotal items: {total_qty}")
 
-    # Combined add-to-cart URL for all items at once
     combined_url = _build_add_to_cart_url(_session_cart)
     lines.append(f"\n[Add all items to cart at once]({combined_url})")
 

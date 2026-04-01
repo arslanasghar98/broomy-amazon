@@ -4,7 +4,9 @@ Same data extraction logic as the reference repo's playwright_utils.py
 but without browser automation.
 """
 
+import logging
 import re
+import sys
 import time
 import random
 from typing import Optional
@@ -13,6 +15,20 @@ from urllib.parse import quote_plus
 import requests
 from bs4 import BeautifulSoup
 
+logger = logging.getLogger(__name__)
+
+
+def _print_api(msg: str) -> None:
+    print(f"\033[94m    ↗ API  |  {msg}\033[0m")
+    sys.stdout.flush()
+
+def _print_result(msg: str) -> None:
+    print(f"\033[92m    ✔ RESULT  |  {msg}\033[0m")
+    sys.stdout.flush()
+
+def _print_error(msg: str) -> None:
+    print(f"\033[91m    ✖ ERROR  |  {msg}\033[0m")
+    sys.stdout.flush()
 
 HEADERS = {
     "User-Agent": (
@@ -73,17 +89,14 @@ def _extract_product(element) -> Optional[dict]:
         "is_sponsored": False,
     }
 
-    # ASIN from data attribute
     asin = element.get("data-asin", "").strip()
     if asin and len(asin) == 10:
         product["asin"] = asin
 
-    # Title
     title_el = element.select_one("h2 a span, h2 span")
     if title_el:
         product["title"] = title_el.get_text(strip=True)
 
-    # Price
     price_el = element.select_one("span.a-price .a-offscreen")
     if price_el:
         product["price"] = price_el.get_text(strip=True)
@@ -95,7 +108,6 @@ def _extract_product(element) -> Optional[dict]:
             frac = price_frac.get_text(strip=True) if price_frac else "00"
             product["price"] = f"${whole}.{frac}"
 
-    # Rating
     rating_el = element.select_one("span.a-icon-alt")
     if rating_el:
         rating_text = rating_el.get_text(strip=True)
@@ -103,19 +115,16 @@ def _extract_product(element) -> Optional[dict]:
         if match:
             product["rating"] = float(match.group(1))
 
-    # Number of reviews
     reviews_el = element.select_one("span.a-size-base.s-underline-text")
     if reviews_el:
         reviews_text = reviews_el.get_text(strip=True).replace(",", "")
         if reviews_text.isdigit():
             product["num_reviews"] = int(reviews_text)
 
-    # Image
     img_el = element.select_one("img.s-image")
     if img_el:
         product["image_url"] = img_el.get("src")
 
-    # Product URL
     link_el = element.select_one("h2 a")
     if link_el:
         href = link_el.get("href", "")
@@ -123,22 +132,18 @@ def _extract_product(element) -> Optional[dict]:
             product["product_url"] = (
                 f"https://www.amazon.com{href}" if href.startswith("/") else href
             )
-            # Extract ASIN from URL if not found in data attribute
             if not product["asin"]:
                 m = re.search(r"/dp/([A-Z0-9]{10})", href)
                 if m:
                     product["asin"] = m.group(1)
 
-    # Prime
     if element.select_one("i.a-icon-prime"):
         product["is_prime"] = True
 
-    # Sponsored
     sponsored_el = element.select_one(".s-label-popover-hover, .puis-label-popover-default")
     if sponsored_el and "sponsor" in sponsored_el.get_text(strip=True).lower():
         product["is_sponsored"] = True
 
-    # Only return if we have at least title and ASIN
     if product["title"] and product["asin"]:
         return product
     return None
@@ -151,30 +156,34 @@ def search_amazon(query: str, max_results: int = 5) -> dict:
     search_terms = extract_search_terms(query)
     encoded = quote_plus(search_terms)
     url = f"https://www.amazon.com/s?k={encoded}"
-
     try:
-        # Human-like delay
-        time.sleep(random.uniform(0.5, 1.5))
+        delay = random.uniform(0.5, 1.5)
+        _print_api(f"GET {url}  (delay {delay:.1f}s)")
+        time.sleep(delay)
 
         resp = requests.get(url, headers=HEADERS, timeout=15)
+        _print_result(f"Amazon search HTTP {resp.status_code}  |  {len(resp.content)} bytes")
         resp.raise_for_status()
 
         soup = BeautifulSoup(resp.text, "html.parser")
 
-        # Same selector as ref repo
         elements = soup.select('[data-component-type="s-search-result"]')
         if not elements:
-            # Fallback selector
             elements = soup.select("div[data-asin]")
             elements = [e for e in elements if e.get("data-asin", "").strip()]
 
         products = []
+        skipped_sponsored = 0
         for el in elements:
             if len(products) >= max_results:
                 break
             p = _extract_product(el)
             if p and not p["is_sponsored"]:
                 products.append(p)
+            elif p and p["is_sponsored"]:
+                skipped_sponsored += 1
+
+        _print_result(f"Parsed {len(products)} products (skipped {skipped_sponsored} sponsored)")
 
         return {
             "success": True,
@@ -186,6 +195,7 @@ def search_amazon(query: str, max_results: int = 5) -> dict:
         }
 
     except Exception as e:
+        _print_error(f"Amazon search FAILED: {e}")
         return {
             "success": False,
             "query": query,
@@ -200,20 +210,22 @@ def get_product_page(asin: str) -> dict:
     """Scrape a single product page by ASIN for detailed info."""
     url = f"https://www.amazon.com/dp/{asin}"
     try:
-        time.sleep(random.uniform(0.5, 1.5))
+        delay = random.uniform(0.5, 1.5)
+        _print_api(f"GET {url}  (delay {delay:.1f}s)")
+        time.sleep(delay)
+
         resp = requests.get(url, headers=HEADERS, timeout=15)
+        _print_result(f"Product page HTTP {resp.status_code}  |  {len(resp.content)} bytes")
         resp.raise_for_status()
 
         soup = BeautifulSoup(resp.text, "html.parser")
 
         info = {"asin": asin, "url": url}
 
-        # Title
         title_el = soup.select_one("#productTitle")
         if title_el:
             info["title"] = title_el.get_text(strip=True)
 
-        # Price
         price_el = soup.select_one(
             "#priceblock_ourprice, #priceblock_dealprice, "
             "span.a-price .a-offscreen, .a-price-whole"
@@ -221,7 +233,6 @@ def get_product_page(asin: str) -> dict:
         if price_el:
             info["price"] = price_el.get_text(strip=True)
 
-        # Rating
         rating_el = soup.select_one("#acrPopover .a-icon-alt")
         if rating_el:
             text = rating_el.get_text(strip=True)
@@ -229,7 +240,6 @@ def get_product_page(asin: str) -> dict:
             if m:
                 info["rating"] = float(m.group(1))
 
-        # Review count
         reviews_el = soup.select_one("#acrCustomerReviewText")
         if reviews_el:
             text = reviews_el.get_text(strip=True).replace(",", "")
@@ -237,17 +247,17 @@ def get_product_page(asin: str) -> dict:
             if m:
                 info["num_reviews"] = int(m.group(1))
 
-        # Features / bullet points
         feature_els = soup.select("#feature-bullets li span.a-list-item")
         if feature_els:
             info["features"] = [f.get_text(strip=True) for f in feature_els[:6]]
 
-        # Stock status
         avail_el = soup.select_one("#availability span")
         if avail_el:
             info["stock_status"] = avail_el.get_text(strip=True)
 
+        _print_result(f"Parsed: ASIN={asin}  title={info.get('title', '?')[:50]!r}  price={info.get('price')}")
         return {"success": True, **info}
 
     except Exception as e:
+        _print_error(f"Product page FAILED for ASIN={asin}: {e}")
         return {"success": False, "asin": asin, "url": url, "error": str(e)}
